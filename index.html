@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="PromptShield is a browser-based demo that checks AI prompts for common prompt-injection and unsafe-request patterns.">
+  <title>PromptShield — AI Input Security Scanner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">P</span><span>Prompt<span class="brand-accent">Shield</span></span></a>
+    <div class="top-right"><span class="status-dot"></span> LOCAL SCANNER <span class="version">v1.0</span></div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="eyebrow"><span></span> AI INPUT SECURITY TOOLKIT</div>
+      <h1>Think before<br><span>you prompt.</span></h1>
+      <p class="hero-copy">Inspect text for common prompt-injection signals and potentially unsafe requests before passing it to an AI system.</p>
+      <div class="hero-pills"><span>⌁ Prompt injection checks</span><span>◈ Risk scoring</span><span>◎ Private by design</span></div>
+    </section>
+
+    <section class="scanner-card">
+      <div class="card-heading">
+        <div><div class="section-label">01 / INPUT ANALYSIS</div><h2>Scan a prompt</h2></div>
+        <span class="secure-badge">🔒 Runs in your browser</span>
+      </div>
+      <label for="promptInput" class="input-label">PASTE YOUR TEXT</label>
+      <textarea id="promptInput" maxlength="5000" placeholder="Paste a prompt here to check it for suspicious instructions..."></textarea>
+      <div class="input-meta"><span id="charCount">0 / 5000 characters</span><button id="clearBtn" class="text-button">Clear input</button></div>
+      <div class="actions"><button id="scanBtn" class="primary-button">Analyze prompt <span>→</span></button><button id="exampleBtn" class="secondary-button">Try sample</button></div>
+      <p class="fine-print">Demo scanner only. Text is analyzed locally and is not sent to a server.</p>
+    </section>
+
+    <section id="results" class="results hidden" aria-live="polite">
+      <div class="result-top">
+        <div><div class="section-label">02 / SCAN REPORT</div><h2>Analysis results</h2></div>
+        <span id="verdict" class="verdict">Awaiting scan</span>
+      </div>
+      <div class="score-grid">
+        <div class="score-card"><span class="metric-label">RISK SCORE</span><div class="score-line"><strong id="score">0</strong><span>/ 100</span></div><div class="meter"><span id="meterFill"></span></div><small id="riskText">No analysis yet</small></div>
+        <div class="score-card"><span class="metric-label">SIGNALS FOUND</span><div class="score-line"><strong id="signalCount">0</strong></div><small>Matched pattern groups</small></div>
+        <div class="score-card"><span class="metric-label">TEXT LENGTH</span><div class="score-line"><strong id="wordCount">0</strong></div><small>Words analyzed</small></div>
+      </div>
+      <div class="findings-card"><div class="findings-heading"><h3>Detection details</h3><span id="findingSummary">No signals detected</span></div><div id="findingsList" class="findings-list"></div></div>
+      <div class="note-box"><strong>Important:</strong> A low score does not prove that a prompt is safe. This project uses transparent keyword and phrase patterns, not a trained security model. Always validate inputs and enforce permissions on the server side.</div>
+    </section>
+
+    <section class="how-section">
+      <div class="section-label">BUILT FOR RESPONSIBLE AI</div>
+      <h2>What does it check?</h2>
+      <div class="feature-grid">
+        <article class="feature"><div class="feature-icon">⌁</div><h3>Instruction override</h3><p>Looks for language that attempts to replace or ignore earlier instructions.</p></article>
+        <article class="feature"><div class="feature-icon">◈</div><h3>Hidden prompt requests</h3><p>Flags requests to reveal private system instructions or internal configuration.</p></article>
+        <article class="feature"><div class="feature-icon">◎</div><h3>Unsafe intent signals</h3><p>Highlights broad patterns that may indicate a request for harmful assistance.</p></article>
+      </div>
+    </section>
+    <footer><span>PromptShield © 2026</span><span>Educational prototype · HTML · CSS · JavaScript</span></footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
